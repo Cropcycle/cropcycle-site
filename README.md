@@ -20,3 +20,7 @@ Le site est caché aux moteurs de recherche. Le jour du lancement, retirer la li
 ## Formulaire
 
 Le formulaire « beta » est reçu par Netlify Forms (détection des formulaires activée dans Netlify). Le champ caché `piege` sert d'anti-robot.
+
+## Dépôt public
+
+Ce dépôt est public : il ne contient que ce que le site montre déjà. N'y mettez jamais de données d'exploitation, de code du logiciel, d'identifiants ni d'informations personnelles.
