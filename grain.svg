@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <!-- Un grain fin, à peine visible, posé par-dessus la teinte d'un panneau (style.css) :
+       du bruit en noir et blanc très transparent, qui marche sur un fond clair comme sombre. -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 2.2 -1.1"/>
+  </filter>
+  <filter id="fibres" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.35" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.9"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.18"/>
+  <rect width="100%" height="100%" filter="url(#fibres)" opacity="0.06"/>
+</svg>

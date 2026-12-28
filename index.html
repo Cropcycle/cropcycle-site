@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- PENDANT LE TRAVAIL : page cachée aux moteurs de recherche. Le jour du lancement, supprimer cette ligne et le fichier _headers. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cropcycle, logiciel d'assolement</title>
+<meta name="description" content="Cropcycle prépare votre assolement à partir de votre déclaration PAC, avec des modules engrais, paille et couverts. Logiciel pour PC Windows, bêta gratuite.">
+<link rel="stylesheet" href="polices/polices.css">
+<style>
+/* Les couleurs des deux thèmes du logiciel : « QG de campagne » (sombre, par défaut) et « Clair ». */
+:root{color-scheme:light dark;
+--page:light-dark(#ffffff,#1b1c15);--encre:light-dark(#222,#e9e2cc);--doux:light-dark(#555,#c4bca3);--discret:light-dark(#888,#a39c84);
+--panneau:light-dark(#edf1e8,#1f2a3c);--carte:light-dark(#f6f6f4,#2a2b21);--bord:light-dark(#e2e2de,#3e3f30);
+--bandeau:light-dark(#cfe0c2,#121309);--bandeau-encre:light-dark(#1f2d1b,#e9e2cc);
+--action:light-dark(#3b8f2f,#c9a55a);--action-encre:light-dark(#fff,#18200f);--reflet:light-dark(#3b8f2f,#f0d38a);
+--vert:light-dark(#3b8f2f,#9cc46a);--vert-fond:light-dark(#e8efe6,#2a3320);--ocre:light-dark(#9a6a00,#d9b866);
+--grain:url(grain.svg),linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.14))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--page);color:var(--encre);font:17px/1.5 "IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0 0 .45em}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px;font-weight:500}
+p{margin:0 0 1em;max-width:64ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,5vw,84px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:2px;font:500 17px Oswald,"Arial Narrow",sans-serif;text-decoration:none;border:1px solid var(--action);color:var(--action);background:none;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.btn.plein{background:var(--action);color:var(--action-encre)}
+.btn:hover{box-shadow:0 2px 6px rgba(0,0,0,.28)}
+:focus-visible{outline:3px solid var(--reflet);outline-offset:2px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--bandeau-encre)}
+.logo b{font:700 22px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+/* navigation : le bandeau du logiciel */
+nav{position:sticky;top:0;z-index:5;background:var(--bandeau);color:var(--bandeau-encre);border-bottom:1px solid var(--bord)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-family:Oswald,sans-serif;font-size:16px}nav ul a:hover{color:var(--action)}
+@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+/* ouverture */
+.ouv .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ouv p{font-size:19px;color:var(--doux)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 14px}
+.petit{font-size:15px;color:var(--discret)}
+.ecran{margin:0;border:1px solid var(--bord);border-radius:4px;background:#121309;padding:6px;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.ecran img{display:block;width:100%;height:auto;border-radius:2px}
+.ecran figcaption{font-size:14px;color:#a39c84;padding:8px 4px 2px}
+@media(max-width:900px){.ouv .in{grid-template-columns:1fr}}
+/* le bandeau des chiffres, comme en haut du générateur */
+.chiffres{background:var(--grain),var(--panneau);border-block:1px solid var(--bord)}
+.chiffres .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.chiffres div{padding:18px 20px;border-left:1px solid var(--bord)}
+.chiffres div:first-child{border-left:0}
+.chiffres small{display:block;font:500 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--discret)}
+.chiffres strong{display:block;font:600 22px Oswald,sans-serif;margin:2px 0 4px}
+.chiffres span{font-size:15px;color:var(--doux)}
+@media(max-width:900px){.chiffres .in{grid-template-columns:repeat(2,minmax(0,1fr))}.chiffres div{border-left:0;border-top:1px solid var(--bord)}}
+@media(max-width:480px){.chiffres .in{grid-template-columns:1fr}}
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.etape{background:var(--grain),var(--panneau);border:1px solid var(--bord);border-radius:3px;padding:22px}
+.etape i{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:2px;background:var(--action);color:var(--action-encre);font:700 20px Oswald,sans-serif;font-style:normal;margin-bottom:12px}
+.etape p{color:var(--doux);margin:0}
+@media(max-width:820px){.etapes{grid-template-columns:1fr}}
+.explique .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.explique .in{grid-template-columns:1fr}}
+/* règles */
+.regles .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px}
+.icones{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.icones figure{margin:0;width:58px;text-align:center;font-size:13px;color:var(--discret)}
+.icones svg{width:58px;height:58px;display:block;margin-bottom:4px}
+.regles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.regles li{background:var(--carte);border-left:5px solid var(--vert);border-radius:6px;padding:12px 14px}
+.regles li strong{display:block;font:500 18px Oswald,sans-serif}
+.regles li span{color:var(--doux);font-size:16px}
+@media(max-width:900px){.regles .in,.regles ul{grid-template-columns:1fr}}
+/* données sur le poste */
+.local{background:var(--bandeau);color:var(--bandeau-encre)}
+.local{text-align:center}.local p{margin:0 auto}
+.faits{display:grid;gap:10px}
+.faits div{border:1px solid var(--bord);border-radius:3px;padding:14px 18px;background:var(--grain),var(--carte)}
+.faits strong{font:500 20px Oswald,sans-serif;display:block}
+@media(max-width:820px){.local .in{grid-template-columns:1fr}}
+/* modules : une carte par module, puis une section par module prêt */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:24px}
+.mod{display:block;text-decoration:none;border:1px solid var(--bord);border-radius:3px;padding:18px;background:var(--grain),var(--carte)}
+a.mod:hover{border-color:var(--action)}
+.mod svg{width:34px;height:34px;display:block;margin-bottom:10px;color:var(--action)}
+.mod em{font:500 14px Oswald,sans-serif;font-style:normal;padding:2px 9px;border-radius:2px;border:1px solid var(--ocre);color:var(--ocre)}
+.mod.pret em{background:var(--vert);border-color:var(--vert);color:var(--page)}
+.mod.a-venir{opacity:.72}.mod.a-venir svg{color:var(--discret)}
+.mod h3{margin:12px 0 6px}.mod p{color:var(--doux);font-size:16px;margin:0}
+.detail .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.detail:nth-child(even){background:var(--grain),var(--panneau);border-block:1px solid var(--bord)}
+.detail:nth-child(even) .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.detail:nth-child(even) .texte{order:2}
+.detail.seul .in{grid-template-columns:1fr!important}
+.detail ul{padding-left:20px;margin:0}.detail li{margin-bottom:8px;color:var(--doux)}
+.detail h2 svg{width:36px;height:36px;vertical-align:-6px;margin-right:8px;color:var(--action)}
+fieldset{border:1px solid var(--bord);border-radius:2px;padding:10px 14px;margin:0}
+legend{font-size:15px;font-weight:600;padding:0 4px}
+#choix{display:flex;flex-wrap:wrap;gap:4px 18px}
+#choix label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:40px}
+#choix input{width:20px;min-height:20px;accent-color:var(--action)}
+@media(max-width:900px){.detail .in,.detail:nth-child(even) .in{grid-template-columns:1fr}.detail:nth-child(even) .texte{order:0}}
+/* bêta, autour du bouton rond du calcul */
+.beta{background:var(--grain),var(--panneau);border-top:1px solid var(--bord)}
+.beta .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start}
+.anneau{width:150px;height:150px;display:block;margin-bottom:18px}
+.beta li{color:var(--doux);margin-bottom:4px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--page);border:1px solid var(--bord);padding:24px;border-radius:4px}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+input,select{font:16px "IBM Plex Sans Condensed",sans-serif;min-height:46px;padding:8px 12px;border:1px solid var(--bord);border-radius:2px;background:var(--carte);color:var(--encre);width:100%}
+.full{grid-column:1/-1}
+#ok{display:none;background:var(--vert-fond);color:var(--vert);border:1px solid var(--vert);padding:12px 16px;border-radius:2px;margin:0}
+@media(max-width:820px){.beta .in{grid-template-columns:1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+/* questions */
+details{border-bottom:1px solid var(--bord);padding:14px 0}
+summary{font:500 20px Oswald,sans-serif;cursor:pointer;min-height:32px}
+details p{margin:10px 0 0;color:var(--doux)}
+footer{background:var(--bandeau);color:var(--discret);font-size:15px}
+.logo-img{display:inline-flex;align-items:center}
+.rgpd{font-size:14px;color:var(--discret);margin:0}.rgpd a,.liens-legaux a{color:inherit}
+footer .in{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+/* le logo animé, comme à l'accueil du logiciel */
+.logo-anime{overflow:visible}
+.logo-anime .g,.logo-anime .p,.logo-anime .a,.logo-anime .o{transform-box:view-box;transform-origin:50px 60px}
+@media(prefers-reduced-motion:no-preference){
+.logo-anime .g{animation:lg 2s cubic-bezier(.2,.7,.3,1) both}.logo-anime .p{animation:lp 2s cubic-bezier(.2,.7,.3,1) both}
+.logo-anime .a{animation:la .85s cubic-bezier(.55,0,1,.45) 2s both}.logo-anime .o{animation:lo .15s ease-out 2.85s both}}
+@keyframes lg{from{transform:rotate(-720deg)}to{transform:none}}@keyframes lp{from{transform:rotate(720deg)}to{transform:none}}
+@keyframes la{from{transform:translateY(-140px) rotate(90deg);opacity:0}15%{opacity:1}to{transform:none;opacity:1}}
+@keyframes lo{from{transform:scale(0)}to{transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#haut" aria-label="Cropcycle, haut de page"><span class="logo-img" data-logo="anime" style="height:36px"></span><b>Cropcycle</b></a>
+  <ul>
+    <li><a href="#etapes">Comment ça marche</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#questions">Questions</a></li>
+  </ul>
+  <a class="btn plein" href="#beta">Participer à la bêta</a>
+</div></nav>
+
+<header class="ouv band" id="haut"><div class="in">
+  <div>
+    <h1>Préparez votre assolement à partir de votre déclaration PAC</h1>
+    <p>Cropcycle reprend vos parcelles et leur historique, puis calcule le plan qui donne la meilleure marge en respectant vos rotations. Vous pouvez ensuite le modifier comme vous le souhaitez.</p>
+    <div class="cta">
+      <a class="btn plein" href="#beta">Participer à la bêta</a>
+      <a class="btn" href="#etapes">Comment ça marche</a>
+    </div>
+    <p class="petit">Logiciel pour PC Windows, gratuit pendant la bêta.</p>
+  </div>
+  <figure class="ecran">
+    <img src="capture.jpg" width="1536" height="830" alt="Le plan d'assolement dans Cropcycle : la carte des parcelles colorées par culture, les surfaces par culture, le bouton rond du calcul, les alertes et, à droite, les modules Paille, Culture intermédiaire, Semences et Engrais">
+    <figcaption>Le plan d'assolement (exploitation fictive).</figcaption>
+  </figure>
+</div></header>
+
+<section class="band" id="etapes"><div class="in">
+  <h2>Comment ça marche</h2>
+  <div class="etapes" id="lesetapes"></div>
+</div></section>
+
+<section class="band explique" style="padding-top:0"><div class="in">
+  <figure class="ecran"><img src="explication.jpg" width="600" height="442" alt="Fin du calcul : le plan 2027 est prêt, et le logiciel chiffre ce que rapporterait chaque surface maximum relevée"></figure>
+  <div>
+    <h2>Le coût de chaque contrainte</h2>
+    <p>Si une surface maximum vous fait perdre de la marge, le logiciel vous indique combien. Vous décidez ensuite de la garder ou de l'augmenter.</p>
+  </div>
+</div></section>
+
+<section class="regles band" id="regles"><div class="in">
+  <div>
+    <h2>Les règles prises en compte</h2>
+    <p>Chaque parcelle reçoit une note sur 10, avec le détail de ce qui la fait baisser.</p>
+    <div class="icones" id="icones"></div>
+  </div>
+  <ul id="lesregles"></ul>
+</div></section>
+
+<section class="local band"><div class="in">
+  <h2>Vos données restent sur votre ordinateur</h2>
+  <p>Rien n'est envoyé sur un serveur. Le calcul fonctionne même sans connexion.</p>
+</div></section>
+
+<section class="band" id="modules"><div class="in">
+  <h2>Les modules</h2>
+  <p>Les modules reprennent le plan calculé pour préparer vos commandes. D'autres sont en préparation.</p>
+  <div class="mods" id="mods"></div>
+</div></section>
+
+<div id="details"></div>
+
+<section class="beta band" id="beta"><div class="in">
+  <div>
+    <svg class="anneau" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="96" fill="#1b1c15" stroke="#f0d78c" stroke-width="2"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#3a3220" stroke-width="10"/>
+      <path d="M42 140 A70 70 0 1 1 158 140" fill="none" stroke="#556b34" stroke-width="12"/>
+      <path d="M42 140 A70 70 0 0 1 100 30" fill="none" stroke="#9cc46a" stroke-width="12"/>
+      <circle cx="100" cy="100" r="46" fill="#c9a55a"/><circle cx="100" cy="92" r="38" fill="#f0d38a" opacity=".35"/>
+      <path d="M90 80 L120 100 L90 120 Z" fill="#18200f"/>
+    </svg>
+    <h2>Participer à la bêta</h2>
+    <p>Nous recherchons une vingtaine d'exploitations en grandes cultures pour tester Cropcycle. La bêta est gratuite et nous vous aidons à l'installer. En retour, nous comptons sur vos remarques.</p>
+  </div>
+  <form id="f" name="beta" method="POST" data-netlify="true" netlify-honeypot="piege">
+    <input type="hidden" name="form-name" value="beta">
+    <p hidden><label>Ne pas remplir<input name="piege"></label></p>
+    <label>Nom<input id="nom" name="nom" autocomplete="name" required></label>
+    <label>E-mail<input id="mail" name="mail" type="email" autocomplete="email" required></label>
+    <label>Département<input id="dep" name="dep" inputmode="numeric" placeholder="51"></label>
+    <label>Surface<select id="surf" name="surf"><option value="">Choisir</option><option>Moins de 100 ha</option><option>100 à 250 ha</option><option>250 à 500 ha</option><option>Plus de 500 ha</option></select></label>
+    <label class="full">Vous êtes<select id="profil" name="profil"><option>Agriculteur ou agricultrice</option><option>Conseiller ou conseillère (chambre, centre de gestion, coopérative)</option><option>Autre</option></select></label>
+    <input type="hidden" name="modules">
+    <fieldset class="full"><legend>Modules qui vous intéressent</legend><div id="choix"></div></fieldset>
+    <p class="full rgpd">Ces informations servent uniquement à vous recontacter pour la bêta. Elles ne sont ni vendues ni cédées. Vous pouvez les faire supprimer à tout moment. <a href="mentions-legales.html#donnees">En savoir plus</a></p>
+    <button class="btn plein full" type="submit">S'inscrire</button>
+    <p id="ok" class="full" role="status">Merci, votre inscription est enregistrée. Nous vous recontacterons.</p>
+  </form>
+</div></section>
+
+<section class="band" id="questions"><div class="in" style="max-width:820px">
+  <h2>Questions</h2>
+  <div id="faq"></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in">
+  <span class="logo"><span class="logo-img" data-logo style="height:26px"></span><b style="font-size:17px">Cropcycle</b></span>
+  <span>CropCycle © 2026 Guillaume Thomas — tous droits réservés</span>
+  <span class="liens-legaux"><a href="mentions-legales.html">Mentions légales</a> · <a href="mentions-legales.html#donnees">Données personnelles</a></span>
+</div></footer>
+
+<script src="logo.js"></script>
+<script src="modules.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+
+// les icônes de culture du logiciel (Static/icones_cultures.js)
+const I=[["Blé", "<svg viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Blé\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#c3c9d1\"/> <ellipse cx=\"16\" cy=\"9\" rx=\"13\" ry=\"5\" fill=\"#b2b9c3\"/><ellipse cx=\"48\" cy=\"7\" rx=\"14\" ry=\"5\" fill=\"#b2b9c3\"/> <g fill=\"#fff\"><circle cx=\"8\" cy=\"18\" r=\"1.4\"/><circle cx=\"20\" cy=\"14\" r=\"1.1\"/><circle cx=\"44\" cy=\"16\" r=\"1.4\"/><circle cx=\"56\" cy=\"22\" r=\"1.1\"/> <circle cx=\"12\" cy=\"32\" r=\"1.1\"/><circle cx=\"52\" cy=\"36\" r=\"1.4\"/><circle cx=\"6\" cy=\"44\" r=\"1.1\"/><circle cx=\"58\" cy=\"46\" r=\"1.1\"/></g> <path d=\"M0 48c8-3 16-1 24-2s18-3 26-1 10 1 14 0v7c0 6.6-5.4 12-12 12H12C5.4 64 0 58.6 0 52z\" fill=\"#fbfcfd\"/><path d=\"M30 58V24\" stroke=\"#b8902f\" stroke-width=\"2\" stroke-linecap=\"round\"/> <path d=\"M30 46c-5-2-8-6-9-10M30 42c5-2 8-5 9-9\" stroke=\"#8fae5a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/> <g fill=\"#dca83a\" stroke=\"#b8862a\" stroke-width=\".6\"><ellipse cx=\"30\" cy=\"10\" rx=\"2.6\" ry=\"4\"/> <ellipse cx=\"27\" cy=\"15\" rx=\"2.8\" ry=\"4\" transform=\"rotate(-20 27 15)\"/><ellipse cx=\"33\" cy=\"15\" rx=\"2.8\" ry=\"4\" transform=\"rotate(20 33 15)\"/> <ellipse cx=\"27\" cy=\"20.5\" rx=\"2.8\" ry=\"4\" transform=\"rotate(-20 27 20.5)\"/><ellipse cx=\"33\" cy=\"20.5\" rx=\"2.8\" ry=\"4\" transform=\"rotate(20 33 20.5)\"/> <ellipse cx=\"27\" cy=\"26\" rx=\"2.8\" ry=\"4\" transform=\"rotate(-20 27 26)\"/><ellipse cx=\"33\" cy=\"26\" rx=\"2.8\" ry=\"4\" transform=\"rotate(20 33 26)\"/></g></svg>"], ["Colza", "<svg viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Colza\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#fdf0c4\"/><circle cx=\"49\" cy=\"14\" r=\"8\" fill=\"#f5b52e\"/> <g stroke=\"#f5b52e\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M49 2v3M49 23v3M37 14h3M58 14h3M40.5 5.5l2 2M55.5 20.5l2 2M40.5 22.5l2-2M55.5 7.5l2-2\"/></g> <path d=\"M0 50h64v2c0 6.6-5.4 12-12 12H12C5.4 64 0 58.6 0 52z\" fill=\"#d8c27a\"/><path d=\"M30 58V18M30 34l-8-8M30 30l7-7\" stroke=\"#5e8f3a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M30 50c-7 0-11-4-12-8 5 0 10 3 12 8zM30 46c6-1 10-5 11-9-5 1-9 4-11 9z\" fill=\"#6f9d47\"/> <g fill=\"#f2d41f\" stroke=\"#d8b40e\" stroke-width=\".5\"><circle cx=\"30\" cy=\"12\" r=\"3.2\"/><circle cx=\"26\" cy=\"15\" r=\"3\"/><circle cx=\"34\" cy=\"15\" r=\"3\"/> <circle cx=\"30\" cy=\"17.5\" r=\"3\"/><circle cx=\"21\" cy=\"23\" r=\"2.8\"/><circle cx=\"24\" cy=\"21\" r=\"2.6\"/><circle cx=\"38\" cy=\"20\" r=\"2.8\"/><circle cx=\"36\" cy=\"22.5\" r=\"2.6\"/></g></svg>"], ["Betterave", "<svg viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Betterave\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#cfe7f7\"/> <ellipse cx=\"14\" cy=\"13\" rx=\"7\" ry=\"3.5\" fill=\"#fff\"/><ellipse cx=\"19\" cy=\"11\" rx=\"5\" ry=\"3.5\" fill=\"#fff\"/> <path d=\"M0 50h64v2c0 6.6-5.4 12-12 12H12C5.4 64 0 58.6 0 52z\" fill=\"#9cc97a\"/><path d=\"M30 34c-2-8-9-14-15-15 1 7 7 13 15 15z\" fill=\"#4f8d3c\"/><path d=\"M30 34c2-9 8-15 15-17-1 8-7 14-15 17z\" fill=\"#5e9a48\"/> <path d=\"M30 35c0-9 0-17 2-24 3 7 2 16-2 24z\" fill=\"#46833a\"/> <path d=\"M23 40c0-4 3-6 7-6s7 2 7 6c0 7-4 11-7 18-3-7-7-11-7-18z\" fill=\"#f4eee0\" stroke=\"#c9b99a\" stroke-width=\"1\"/></svg>"], ["Luzerne", "<svg viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Luzerne\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#cfe7f7\"/> <ellipse cx=\"14\" cy=\"13\" rx=\"7\" ry=\"3.5\" fill=\"#fff\"/><ellipse cx=\"19\" cy=\"11\" rx=\"5\" ry=\"3.5\" fill=\"#fff\"/> <path d=\"M0 50h64v2c0 6.6-5.4 12-12 12H12C5.4 64 0 58.6 0 52z\" fill=\"#9cc97a\"/><path d=\"M30 58V22M30 40l-7-10M30 36l8-9\" stroke=\"#5e8f3a\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/> <g fill=\"#6f9d47\"><circle cx=\"24\" cy=\"46\" r=\"2.6\"/><circle cx=\"21\" cy=\"43\" r=\"2.6\"/><circle cx=\"25\" cy=\"42\" r=\"2.6\"/> <circle cx=\"36\" cy=\"44\" r=\"2.6\"/><circle cx=\"39\" cy=\"41\" r=\"2.6\"/><circle cx=\"35\" cy=\"40\" r=\"2.6\"/></g> <g fill=\"#8a63c4\"><ellipse cx=\"30\" cy=\"17\" rx=\"4\" ry=\"5.5\"/><ellipse cx=\"22\" cy=\"26\" rx=\"3.5\" ry=\"4.8\"/><ellipse cx=\"39\" cy=\"23\" rx=\"3.5\" ry=\"4.8\"/></g></svg>"], ["Orge de printemps", "<svg viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Orge de printemps\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#cfe7f7\"/> <ellipse cx=\"14\" cy=\"13\" rx=\"7\" ry=\"3.5\" fill=\"#fff\"/><ellipse cx=\"19\" cy=\"11\" rx=\"5\" ry=\"3.5\" fill=\"#fff\"/> <path d=\"M0 50h64v2c0 6.6-5.4 12-12 12H12C5.4 64 0 58.6 0 52z\" fill=\"#9cc97a\"/><path d=\"M30 58V26\" stroke=\"#b8902f\" stroke-width=\"2\" stroke-linecap=\"round\"/> <path d=\"M30 46c-5-2-8-6-9-10\" stroke=\"#8fae5a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/> <g stroke=\"#c9a24a\" stroke-width=\".9\" stroke-linecap=\"round\"><path d=\"M28 14L21 2M32 14L39 2M28 19L18 9M32 19L42 9M28 24L17 16M32 24L43 16M30 10V1\"/></g> <g fill=\"#e2bb55\" stroke=\"#b8902f\" stroke-width=\".6\"><ellipse cx=\"30\" cy=\"11\" rx=\"2\" ry=\"3.4\"/> <ellipse cx=\"28\" cy=\"15.5\" rx=\"2.2\" ry=\"3.4\" transform=\"rotate(-15 28 15.5)\"/><ellipse cx=\"32\" cy=\"15.5\" rx=\"2.2\" ry=\"3.4\" transform=\"rotate(15 32 15.5)\"/> <ellipse cx=\"28\" cy=\"20.5\" rx=\"2.2\" ry=\"3.4\" transform=\"rotate(-15 28 20.5)\"/><ellipse cx=\"32\" cy=\"20.5\" rx=\"2.2\" ry=\"3.4\" transform=\"rotate(15 32 20.5)\"/> <ellipse cx=\"28\" cy=\"25.5\" rx=\"2.2\" ry=\"3.4\" transform=\"rotate(-15 28 25.5)\"/><ellipse cx=\"32\" cy=\"25.5\" rx=\"2.2\" ry=\"3.4\" transform=\"rotate(15 32 25.5)\"/></g></svg>"], ["Maïs", "<svg viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Maïs\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#cfe7f7\"/> <ellipse cx=\"14\" cy=\"13\" rx=\"7\" ry=\"3.5\" fill=\"#fff\"/><ellipse cx=\"19\" cy=\"11\" rx=\"5\" ry=\"3.5\" fill=\"#fff\"/> <path d=\"M0 50h64v2c0 6.6-5.4 12-12 12H12C5.4 64 0 58.6 0 52z\" fill=\"#9cc97a\"/><path d=\"M30 58V14\" stroke=\"#5e8f3a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/> <path d=\"M30 52c-8-2-13-7-15-14M30 48c7-2 12-7 14-14\" stroke=\"#6f9d47\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/> <ellipse cx=\"34\" cy=\"28\" rx=\"5.5\" ry=\"11\" fill=\"#f2c230\" stroke=\"#d9a51a\" stroke-width=\".8\"/> <path d=\"M30.5 22h7M29.5 26h9M29.5 30h9M30.5 34h7\" stroke=\"#d9a51a\" stroke-width=\".7\"/> <path d=\"M34 40c-6-1-9-7-8-14 3 3 5 8 8 14zM34 40c5-2 7-8 6-14-3 4-5 8-6 14z\" fill=\"#8cb35a\"/></svg>"]];
+$('icones').innerHTML=I.map(([n,s])=>`<figure>${s}${n}</figure>`).join('');
+
+
+const E=[
+ ["Importez votre déclaration PAC","Vos parcelles, leurs contours et leur historique s'affichent sur la carte."],
+ ["Renseignez vos marges et vos limites","Prix, rendements, types de sol, surfaces minimum et maximum par culture."],
+ ["Lancez le calcul","Le logiciel propose trois plans, plus ou moins axés sur la marge ou sur l'agronomie."]];
+$('lesetapes').innerHTML=E.map(([t,d],i)=>`<div class="etape"><i>${i+1}</i><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const R=["Précédents et délais de retour","Paille sur paille","Types de sol par culture","Irrigation et drainage","Surfaces minimum et maximum","Luzerne et cultures pluriannuelles","BCAE 7","Éco-régime"];
+$('lesregles').innerHTML=R.map(t=>`<li><strong>${t}</strong></li>`).join('');
+
+// les modules : tout vient de modules.js
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=m=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m.icone||''}</svg>`;
+const MS=typeof MODULES==='undefined'?[]:MODULES;
+const avec=m=>m.etat==='pret'&&m.points;
+$('mods').innerHTML=MS.map(m=>{const tag=avec(m)?'a':'div';return `<${tag} class="mod ${m.etat}"${avec(m)?` href="#module-${m.cle}"`:''}>${pic(m)}<em>${m.etat==='pret'?'Dans la bêta':'À venir'}</em><h3>${esc(m.nom)}</h3><p>${esc(m.phrase)}</p></${tag}>`}).join('');
+$('details').innerHTML=MS.filter(avec).map(m=>`<section class="detail band${m.capture?'':' seul'}" id="module-${m.cle}"><div class="in">
+  <div class="texte"><h2>${pic(m)}${esc(m.titre||m.nom)}</h2><p>${esc(m.phrase)}</p><ul>${m.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+  ${m.capture?`<figure class="ecran"><img src="${esc(m.capture)}" width="1300" height="712" alt="${esc(m.legende||m.nom)}"><figcaption>${esc(m.legende||'')}</figcaption></figure>`:''}
+</div></section>`).join('');
+$('choix').innerHTML=['Assolement',...MS.map(m=>m.nom)].map((n,i)=>`<label><input type="checkbox" id="interet-${i}" value="${esc(n)}">${esc(n)}</label>`).join('');
+
+const Q=[
+ ["Combien coûte Cropcycle ?","La bêta est gratuite. Le prix de la version finale sera communiqué aux testeurs avant la fin de la bêta."],
+ ["De quoi ai-je besoin ?","D'un PC sous Windows. L'installation se fait d'un double clic."],
+ ["J'utilise MesParcelles ou un autre logiciel","Cropcycle lit la déclaration PAC que ces logiciels produisent. Vous n'avez rien à ressaisir."],
+ ["Cropcycle fait-il le plan prévisionnel de fumure ?","Non. Il estime les quantités d'azote à commander. Votre plan de fumure reste à établir avec l'outil de votre choix, et c'est sa dose qui s'applique."],
+ ["Quand arrivent les modules Semences et Travaux ?","Ils sont en préparation. Ils seront annoncés sur cette page dès qu'ils seront prêts."]];
+$('faq').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;f.elements.modules.value=[...f.querySelectorAll('#choix input:checked')].map(c=>c.value).join(', ');
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+  .then(r=>{if(!r.ok)throw 0;$('ok').textContent='Merci, votre inscription est enregistrée. Nous vous recontacterons.';$('ok').style.display='block';f.reset()})
+  .catch(()=>{$('ok').textContent="L'envoi n'a pas marché. Réessayez dans un instant.";$('ok').style.display='block'})});
+}
+</script>
+</body>
+</html>

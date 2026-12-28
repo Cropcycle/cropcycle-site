@@ -1,0 +1,4 @@
+# Pendant le travail : tout le site est caché aux moteurs de recherche.
+# Le jour du lancement, supprimer ce fichier et la ligne « robots » de index.html.
+/*
+  X-Robots-Tag: noindex, nofollow
