@@ -5,16 +5,16 @@
    - Dessiner avec currentColor pour qu'il prenne la couleur du texte autour.
    - Les classes g, p, a et o servent seulement à l'animation de l'en-tête :
      un nouveau logo qui ne les a pas s'affiche simplement sans animation.
-   Logo actuel : celui du logiciel (logoCropcycle() dans Static/bandeau.js). */
-const LOGO_SVG = `<svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="9" aria-hidden="true">
-  <path class="g" d="M75.5 85.5 A36 36 0 1 1 75.5 34.5"/>
-  <path class="p" d="M38 48 A17 17 0 1 1 38 72"/>
-  <g class="a"><path d="M50 12 V108" stroke-width="3"/><circle cx="50" cy="10" r="5" fill="currentColor" stroke="none"/><circle cx="50" cy="110" r="5" fill="currentColor" stroke="none"/></g>
-  <circle class="o" cx="50" cy="60" r="7" fill="currentColor" stroke="none"/>
+   Logo actuel : piste 2, « axe incliné à 23,5° » (version « mini », lisible en petit).
+   L'anneau prend la couleur du texte ; le centre et l'axe prennent --logo-accent. */
+const LOGO_SVG = `<svg viewBox="-267.4 -248.7 497.5 497.5" aria-hidden="true">
+  <path fill="currentColor" d="M-86.12 105.27 -110.69 161.78C-162.2 126.46 -196 67.18 -196 0C-196 -108.25 -108.25 -196 0 -196C14.71 -196 29.05 -194.38 42.84 -191.31L18.26 -134.78C12.29 -135.59 6.19 -136 0 -136C-75.11 -136 -136 -75.11 -136 0C-136 42.43 -116.57 80.33 -86.12 105.27ZM110.03 79.94 158.58 115.21C122.95 164.17 65.19 196 0 196C-14.71 196 -29.05 194.38 -42.84 191.31L-18.26 134.78C-12.29 135.59 -6.19 136 0 136C45.23 136 85.31 113.92 110.03 79.94ZM86.12 -105.27 110.69 -161.78C129.18 -149.1 145.4 -133.33 158.58 -115.21L110.03 -79.94C103.17 -89.37 95.13 -97.89 86.12 -105.27Z"/>
+  <path style="fill:var(--logo-accent,#c9a55a)" d="M91 0C91 50.26 50.26 91 0 91C-6.89 91 -13.61 90.23 -20.07 88.78L-54.83 168.73C-47.94 176.21 -43.73 186.2 -43.73 197.17C-43.73 220.36 -62.54 239.17 -85.73 239.17C-108.93 239.17 -127.73 220.36 -127.73 197.17C-127.73 174.06 -109.08 155.32 -86.01 155.17L-51.24 75.21C-61.64 68.11 -70.49 58.92 -77.18 48.23L-34.77 21.73C-33.5 23.76 -32.06 25.67 -30.47 27.44L-0.71 -40.99C-10.98 -40.82 -20.33 -36.87 -27.43 -30.47L-60.89 -67.63C-44.77 -82.16 -23.42 -91 0 -91C6.89 -91 13.61 -90.23 20.07 -88.78L54.83 -168.73C47.94 -176.21 43.73 -186.2 43.73 -197.17C43.73 -220.36 62.54 -239.17 85.73 -239.17C108.93 -239.17 127.73 -220.36 127.73 -197.17C127.73 -174.06 109.08 -155.32 86.01 -155.17L51.24 -75.21C75.24 -58.83 91 -31.25 91 0ZM0.71 40.99C23.03 40.61 41 22.41 41 0C41 -10.55 37.01 -20.17 30.47 -27.44Z"/>
 </svg>`;
 
-/* Couleur du logo dans l'onglet du navigateur. */
-const LOGO_COULEUR_ONGLET = '#c9a55a';
+/* Couleurs du logo dans l'onglet du navigateur (versions « fond clair » de la planche). */
+const LOGO_COULEUR_ONGLET = '#143524';
+const LOGO_ACCENT_ONGLET = '#B27712';
 
 document.querySelectorAll('[data-logo]').forEach(el => {
   el.innerHTML = LOGO_SVG;
@@ -26,7 +26,7 @@ document.querySelectorAll('[data-logo]').forEach(el => {
 });
 
 {
-  const icone = (LOGO_SVG.includes('xmlns=') ? LOGO_SVG : LOGO_SVG.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')).replaceAll('currentColor', LOGO_COULEUR_ONGLET);
+  const icone = (LOGO_SVG.includes('xmlns=') ? LOGO_SVG : LOGO_SVG.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')).replaceAll('currentColor', LOGO_COULEUR_ONGLET).replace(/var\(--logo-accent,[^)]*\)/g, LOGO_ACCENT_ONGLET);
   const lien = document.createElement('link');
   lien.rel = 'icon'; lien.type = 'image/svg+xml';
   lien.href = 'data:image/svg+xml,' + encodeURIComponent(icone);
