@@ -2,19 +2,21 @@
    Pour changer de logo, remplacer le dessin ci-dessous (le contenu d'un fichier SVG,
    balise <svg> comprise). Il apparaît alors dans l'en-tête, le pied de page,
    les pages de mentions et l'onglet du navigateur.
-   - Dessiner avec currentColor pour qu'il prenne la couleur du texte autour.
-   - Les classes g, p, a et o servent seulement à l'animation de l'en-tête :
-     un nouveau logo qui ne les a pas s'affiche simplement sans animation.
-   Logo actuel : piste 2, « axe incliné à 23,5° » (version « mini », lisible en petit).
-   L'anneau prend la couleur du texte ; le centre et l'axe prennent --logo-accent. */
-const LOGO_SVG = `<svg viewBox="-267.4 -248.7 497.5 497.5" aria-hidden="true">
-  <path fill="currentColor" d="M-86.12 105.27 -110.69 161.78C-162.2 126.46 -196 67.18 -196 0C-196 -108.25 -108.25 -196 0 -196C14.71 -196 29.05 -194.38 42.84 -191.31L18.26 -134.78C12.29 -135.59 6.19 -136 0 -136C-75.11 -136 -136 -75.11 -136 0C-136 42.43 -116.57 80.33 -86.12 105.27ZM110.03 79.94 158.58 115.21C122.95 164.17 65.19 196 0 196C-14.71 196 -29.05 194.38 -42.84 191.31L-18.26 134.78C-12.29 135.59 -6.19 136 0 136C45.23 136 85.31 113.92 110.03 79.94ZM86.12 -105.27 110.69 -161.78C129.18 -149.1 145.4 -133.33 158.58 -115.21L110.03 -79.94C103.17 -89.37 95.13 -97.89 86.12 -105.27Z"/>
-  <path style="fill:var(--logo-accent,#c9a55a)" d="M91 0C91 50.26 50.26 91 0 91C-6.89 91 -13.61 90.23 -20.07 88.78L-54.83 168.73C-47.94 176.21 -43.73 186.2 -43.73 197.17C-43.73 220.36 -62.54 239.17 -85.73 239.17C-108.93 239.17 -127.73 220.36 -127.73 197.17C-127.73 174.06 -109.08 155.32 -86.01 155.17L-51.24 75.21C-61.64 68.11 -70.49 58.92 -77.18 48.23L-34.77 21.73C-33.5 23.76 -32.06 25.67 -30.47 27.44L-0.71 -40.99C-10.98 -40.82 -20.33 -36.87 -27.43 -30.47L-60.89 -67.63C-44.77 -82.16 -23.42 -91 0 -91C6.89 -91 13.61 -90.23 20.07 -88.78L54.83 -168.73C47.94 -176.21 43.73 -186.2 43.73 -197.17C43.73 -220.36 62.54 -239.17 85.73 -239.17C108.93 -239.17 127.73 -220.36 127.73 -197.17C127.73 -174.06 109.08 -155.32 86.01 -155.17L51.24 -75.21C75.24 -58.83 91 -31.25 91 0ZM0.71 40.99C23.03 40.61 41 22.41 41 0C41 -10.55 37.01 -20.17 30.47 -27.44Z"/>
+   - Les classes g, p, a et o servent seulement à l'animation de l'en-tête
+     (g anneau, p petit C, a axe, o point central) : un nouveau logo qui ne
+     les a pas s'affiche simplement sans animation.
+   Logo actuel : piste 2, « axe incliné à 23,5° », dessin identique au fichier
+   2-symbole de la planche, découpé en pièces pour l'animation.
+   Couleurs : --logo-anneau et --logo-accent (crème et or sur fond sombre,
+   vert et or foncé sur fond clair), définies dans les pages. */
+const LOGO_SVG = `<svg viewBox="-322.5 -301.9 603.8 603.8" aria-hidden="true">
+  <path class="g" style="fill:var(--logo-anneau,#143524)" d="M-80.21 126.78 -97.92 167.51C-155.4 133.84 -194 71.43 -194 0C-194 -107.14 -107.14 -194 0 -194C19.37 -194 38.09 -191.16 55.74 -185.87L38.03 -145.14C25.88 -148.31 13.14 -150 0 -150C-82.84 -150 -150 -82.84 -150 0C-150 53.34 -122.15 100.18 -80.21 126.78ZM118.21 92.35 152.88 119.44C117.37 164.83 62.09 194 0 194C-19.37 194 -38.09 191.16 -55.74 185.87L-38.03 145.14C-25.88 148.31 -13.14 150 0 150C48.01 150 90.75 127.44 118.21 92.35ZM80.21 -126.78 97.92 -167.51C119.14 -155.08 137.8 -138.72 152.88 -119.44L118.21 -92.35C107.62 -105.88 94.76 -117.55 80.21 -126.78Z"/>
+  <path class="p" fill="none" style="stroke:var(--logo-accent,#B27712)" stroke-width="44" d="M-51.60 -63.73A82 82 0 1 1 -67.17 47.03"/>
+  <g class="a" style="fill:var(--logo-accent,#B27712)"><path style="stroke:var(--logo-accent,#B27712)" stroke-width="20" d="M-99.69 229.27 99.69 -229.27"/><circle cx="-99.69" cy="229.27" r="31"/><circle cx="99.69" cy="-229.27" r="31"/></g>
+  <circle class="o" style="fill:var(--logo-accent,#B27712)" r="38"/>
 </svg>`;
 
-/* Couleurs du logo dans l'onglet du navigateur (versions « fond clair » de la planche). */
-const LOGO_COULEUR_ONGLET = '#143524';
-const LOGO_ACCENT_ONGLET = '#B27712';
+/* Dans l'onglet du navigateur, le logo prend ses couleurs « fond clair ». */
 
 document.querySelectorAll('[data-logo]').forEach(el => {
   el.innerHTML = LOGO_SVG;
@@ -26,7 +28,7 @@ document.querySelectorAll('[data-logo]').forEach(el => {
 });
 
 {
-  const icone = (LOGO_SVG.includes('xmlns=') ? LOGO_SVG : LOGO_SVG.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')).replaceAll('currentColor', LOGO_COULEUR_ONGLET).replace(/var\(--logo-accent,[^)]*\)/g, LOGO_ACCENT_ONGLET);
+  const icone = (LOGO_SVG.includes('xmlns=') ? LOGO_SVG : LOGO_SVG.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')).replace(/var\(--[a-z-]+,([^)]*)\)/g, '$1');
   const lien = document.createElement('link');
   lien.rel = 'icon'; lien.type = 'image/svg+xml';
   lien.href = 'data:image/svg+xml,' + encodeURIComponent(icone);
