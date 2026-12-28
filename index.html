@@ -17,6 +17,7 @@
 --action:light-dark(#3b8f2f,#c9a55a);--action-encre:light-dark(#fff,#18200f);--reflet:light-dark(#3b8f2f,#f0d38a);
 --vert:light-dark(#3b8f2f,#9cc46a);--vert-fond:light-dark(#e8efe6,#2a3320);--ocre:light-dark(#9a6a00,#d9b866);
 --grain:url(grain.svg),linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.14))}
+:root{--logo-anneau:light-dark(#143524,#FAF6EC);--logo-accent:light-dark(#B27712,#E3AE3F)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
@@ -125,14 +126,14 @@ footer{background:var(--bandeau);color:var(--discret);font-size:15px}
 .logo-img{display:inline-flex;align-items:center}
 .rgpd{font-size:14px;color:var(--discret);margin:0}.rgpd a,.liens-legaux a{color:inherit}
 footer .in{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-/* le logo animé, comme à l'accueil du logiciel */
+/* le logo animé : l'anneau et le petit C tournent en sens contraires, l'axe tombe en place, le point central apparaît */
 .logo-anime{overflow:visible}
-.logo-anime .g,.logo-anime .p,.logo-anime .a,.logo-anime .o{transform-box:view-box;transform-origin:50px 60px}
+.logo-anime .g,.logo-anime .p,.logo-anime .a,.logo-anime .o{transform-box:view-box;transform-origin:0 0}
 @media(prefers-reduced-motion:no-preference){
 .logo-anime .g{animation:lg 2s cubic-bezier(.2,.7,.3,1) both}.logo-anime .p{animation:lp 2s cubic-bezier(.2,.7,.3,1) both}
-.logo-anime .a{animation:la .85s cubic-bezier(.55,0,1,.45) 2s both}.logo-anime .o{animation:lo .15s ease-out 2.85s both}}
+.logo-anime .a{animation:la .85s cubic-bezier(.55,0,1,.45) 2s both}.logo-anime .o{animation:lo .25s cubic-bezier(.3,1.6,.5,1) 2.85s both}}
 @keyframes lg{from{transform:rotate(-720deg)}to{transform:none}}@keyframes lp{from{transform:rotate(720deg)}to{transform:none}}
-@keyframes la{from{transform:translateY(-140px) rotate(90deg);opacity:0}15%{opacity:1}to{transform:none;opacity:1}}
+@keyframes la{from{transform:translateY(-700px) rotate(-23.5deg);opacity:0}15%{opacity:1}to{transform:none;opacity:1}}
 @keyframes lo{from{transform:scale(0)}to{transform:none}}
 </style>
 </head>
